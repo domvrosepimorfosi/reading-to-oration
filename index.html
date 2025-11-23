@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Από την Ανάγνωση στην Αγόρευση</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --text-color: #333;
+            --bg-color: #ffffff; 
+            --white: #ffffff;
+            --transition-speed: 0.4s;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: transparent;
+            flex: 1;
+            width: 100%;
+        }
+
+        /* Header Styling */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 40px;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, var(--primary-color), #34495e);
+            color: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            gap: 20px;
+        }
+
+        .header-logo {
+            max-height: 80px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .header-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.8em;
+            font-weight: 300;
+            line-height: 1.2;
+        }
+        
+        h2 {
+            margin-top: 10px;
+            font-size: 1.1em;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* Slide Card Styling */
+        .slide-card {
+            background: var(--white);
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease;
+            border: 1px solid #f0f0f0; 
+        }
+
+        .slide-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .slide-header {
+            padding: 20px;
+            background: var(--white);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 6px solid transparent;
+            font-weight: 600;
+            font-size: 1.1em;
+            color: var(--primary-color);
+            user-select: none;
+        }
+
+        .slide-header:hover {
+            background-color: #f8f9fa;
+        }
+
+        .slide-header .icon {
+            transition: transform var(--transition-speed);
+        }
+
+        /* Slide Colors - affecting border, icon, and inner bold text */
+        .slide-card:nth-of-type(1) .slide-header { border-left-color: #e74c3c; }
+        .slide-card:nth-of-type(1) .slide-header .icon, 
+        .slide-card:nth-of-type(1) .slide-text strong { color: #e74c3c; }
+
+        .slide-card:nth-of-type(2) .slide-header { border-left-color: #e67e22; }
+        .slide-card:nth-of-type(2) .slide-header .icon,
+        .slide-card:nth-of-type(2) .slide-text strong { color: #e67e22; }
+
+        .slide-card:nth-of-type(3) .slide-header { border-left-color: #f1c40f; }
+        .slide-card:nth-of-type(3) .slide-header .icon,
+        .slide-card:nth-of-type(3) .slide-text strong { color: #d4ac0d; } /* Darker yellow for text readability */
+
+        .slide-card:nth-of-type(4) .slide-header { border-left-color: #2ecc71; }
+        .slide-card:nth-of-type(4) .slide-header .icon,
+        .slide-card:nth-of-type(4) .slide-text strong { color: #27ae60; }
+
+        .slide-card:nth-of-type(5) .slide-header { border-left-color: #1abc9c; }
+        .slide-card:nth-of-type(5) .slide-header .icon,
+        .slide-card:nth-of-type(5) .slide-text strong { color: #16a085; }
+
+        .slide-card:nth-of-type(6) .slide-header { border-left-color: #3498db; }
+        .slide-card:nth-of-type(6) .slide-header .icon,
+        .slide-card:nth-of-type(6) .slide-text strong { color: #2980b9; }
+
+        .slide-card:nth-of-type(7) .slide-header { border-left-color: #9b59b6; }
+        .slide-card:nth-of-type(7) .slide-header .icon,
+        .slide-card:nth-of-type(7) .slide-text strong { color: #8e44ad; }
+
+        .slide-card:nth-of-type(8) .slide-header { border-left-color: #34495e; }
+        .slide-card:nth-of-type(8) .slide-header .icon,
+        .slide-card:nth-of-type(8) .slide-text strong { color: #2c3e50; }
+
+        .slide-card:nth-of-type(9) .slide-header { border-left-color: #795548; }
+        .slide-card:nth-of-type(9) .slide-header .icon,
+        .slide-card:nth-of-type(9) .slide-text strong { color: #5d4037; }
+
+
+        /* Content Wrapper */
+        .slide-content-wrapper {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows var(--transition-speed) ease-out;
+        }
+
+        .slide-content {
+            overflow: hidden;
+            background-color: #fafafa;
+            min-height: 0;
+        }
+        
+        .slide-inner-padding {
+            padding: 20px 25px;
+        }
+
+        /* Flat Text Styling */
+        .slide-text {
+            margin-bottom: 12px;
+            font-size: 1em;
+            color: #555;
+            text-align: justify;
+            display: block;
+        }
+
+        .slide-text:last-child {
+            margin-bottom: 0;
+        }
+
+        .slide-text strong {
+            font-weight: 700;
+            margin-right: 5px;
+        }
+
+        /* Active State */
+        .slide-card.active .slide-content-wrapper {
+            grid-template-rows: 1fr;
+        }
+
+        .slide-card.active .slide-header .icon {
+            transform: rotate(180deg);
+        }
+
+        /* Footer Styling */
+        .site-footer {
+            margin-top: 50px;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.85em;
+            color: #666;
+            border-top: 1px solid #ddd;
+            background: #fff;
+            border-radius: 8px;
+            white-space: nowrap;
+            overflow-x: auto;
+        }
+        
+        .instructions {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 0.85em;
+            color: #888;
+            font-style: italic;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <img src="greek logo.png" alt="Logo" class="header-logo" onerror="this.style.display='none'">
+        <div class="header-text">
+            <h1>Από την Ανάγνωση στην Αγόρευση</h1>
+            <h2>Η Αναγκαιότητα της Ρητορικής στο Σύγχρονο Σχολείο</h2>
+        </div>
+    </header>
+    
+    <!-- Slide 1 -->
+    <div class="slide-card">
+        <div class="slide-header" onclick="toggleSlide(this)">
+            <span>Εισαγωγή</span>
+            <i class="fas fa-chevron-down icon"></i>
+        </div>
+        <div class="slide-content-wrapper">
+            <div class="slide-content">
+                <div class="slide-inner-padding">
+                    <div class="slide-text">
+                        <strong>Το ξεκίνημα:</strong> Ως εκπαιδευτικός ξένης γλώσσας απέδιδα τη δυσκολία στην παραγωγή λόγου στο γεγονός ότι η γλώσσα δεν ήταν η μητρική τους.
+                    </div>
+                    <div class="slide-text">
+                        <strong>Η ανατροπή:</strong> Η διδασκαλία της Ιστορίας στα Ελληνικά πριν από 22 χρόνια αποκάλυψε την ψευδαίσθηση.
+                    </div>
+                    <div class="slide-text">
+                        <strong>Η σκληρή αλήθεια:</strong> Το πρόβλημα δεν ήταν ποτέ η γλώσσα (ξένη ή μητρική), αλλά ήταν και παραμένει συστημικό.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide-card">
+        <div class="slide-header" onclick="toggleSlide(this)">
+            <span>Το Παράδοξο της Εκπαίδευσης & Η Παγίδα της Παθητικότητας</span>
+            <i class="fas fa-chevron-down icon"></i>
+        </div>
+        <div class="slide-content-wrapper">
+            <div class="slide-content">
+                <div class="slide-inner-padding">
+                    <div class="slide-text">
+                        <strong>Το οξύμωρο:</strong> Ενώ υπηρετούμε μια παράδοση που γέννησε τη Ρητορική, η διδακτική πράξη περιθωριοποιεί τον προφορικό λόγο.
+                    </div>
+                    <div class="slide-text">
+                        <strong>Η εσφαλμένη πεποίθηση:</strong> Το σύστημα βασίζεται στην ιδέα ότι η παθητική έκθεση στη γνώση αρκεί για να μετασχηματιστεί σε δημόσιο λόγο.
+                    </div>
+                    <div class="slide-text">
+                        <strong>Το αποτέλεσμα:</strong> Η πλειοψηφία των παιδιών παραμένουν παθητικοί δέκτες, ανήμποροι να αρθρώσουν τη δική τους φωνή, παρόλο που μπορεί να κατανοούν το κείμενο.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide-card">
+        <div class="slide-header" onclick="toggleSlide(this)">
+            <span>Το Σύμπτωμα - Η «Αφωνία» στο Σύγχρονο Πλαίσιο</span>
+            <i class="fas fa-chevron-down icon"></i>
+        </div>
+        <div class="slide-content-wrapper">
+            <div class="slide-content">
+                <div class="slide-inner-padding">
+                    <div class="slide-text">
+                        <strong>Το περιβάλλον:</strong> Ο ευτελισμός του δημόσιου διαλόγου και η λεξιλογική ένδεια δημιουργούν ένα ασφυκτικό πλαίσιο.
+                    </div>
+                    <div class="slide-text">
+                        <strong>Η ουσία του προβλήματος:</strong> Οι μαθητές κινδυνεύουν να μείνουν «άφωνοι» όχι λόγω έλλειψης γνώσεων ή ιδεών, αλλά επειδή δεν έχουν τα εργαλεία και τις ευκαιρίες εξάσκησης για να τις εκφράσουν.
+                    </div>
+                    <div class="slide-text">
+                        <strong>Η ανάγκη:</strong> Ένας νέος «οδικός χάρτης» είναι απαραίτητος.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide-card">
+        <div class="slide-header" onclick="toggleSlide(this)">
+            <span>Η Λύση - Ρητορική και Βιωματική Μάθηση</span>
+            <i class="fas fa-chevron-down icon"></i>
+        </div>
+        <div class="slide-content-wrapper">
+            <div class="slide-content">
+                <div class="slide-inner-padding">
+                    <div class="slide-text">
+                        <strong>Τα εργαλεία:</strong> Ένταξη τεχνικών Αντιπαράθεσης (Debate), Δικαστικής Προσομοίωσης (Mock Trial) και Ρητορικής (Forensics).
+                    </div>
+                    <div class="slide-text">
+                        <strong>Ο στόχος:</strong> Δεν είναι απλή καινοτομία, αλλά επιστροφή στην ουσία της ανθρωπιστικής παιδείας: τη διαμόρφωση του «πολιτικού όντος».
+                    </div>
+                    <div class="slide-text">
+                        <strong>Το παράδειγμα:</strong> Όπως τα μοντέλα προσομοίωσης του ΟΗΕ (MUN), έτσι και η Ρητορική μπορεί να μεταμορφώσει την επαφή με τη Λογοτεχνία και την Ιστορία.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="slide-card">
+        <div class="slide-header" onclick="toggleSlide(this)">
+            <span>Όφελος 1ο - Από τον Δέκτη στον Πομπό</span>
+            <i class="fas fa-chevron-down icon"></i>
+        </div>
+        <div class="slide-content-wrapper">
+            <div class="slide-content">
+                <div class="slide-inner-padding">
+                    <div class="slide-text">
+                        <strong>Συν-δημιουργία:</strong> Ο μαθητής παύει να είναι απλός αποδέκτης ερμηνείας και γίνεται συν-δημιουργός.
+                    </div>
+                    <div class="slide-text">
+                        <strong>Εργαλειοποίηση:</strong> Η γνώση δεν αποστηθίζεται, αλλά ενεργοποιείται. Το λεξιλόγιο ανασύρεται και χρησιμοποιείται στρατηγικά.
+                    </div>
+                    <div class="slide-text">
+                        <strong>Κίνητρο:</strong> Για να υπερασπιστεί τη θέση του, ο μαθητής αναγκάζεται να μελετήσει το κείμενο εξονυχιστικά.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6 -->
+    <div class="slide-card">
+        <div class="slide-header" onclick="toggleSlide(this)">
+            <span>Όφελος 2ο - Καλλιέργεια Ρητορικής Παιδείας (Oracy)</span>
+            <i class="fas fa-chevron-down icon"></i>
+        </div>
+        <div class="slide-content-wrapper">
+            <div class="slide-content">
+                <div class="slide-inner-padding">
+                    <div class="slide-text">
+                        <strong>Δεξιότητα επιβίωσης:</strong> Η ικανότητα του δημόσιου λόγου είναι κρίσιμη για τον 21ο αιώνα.
+                    </div>
+                    <div class="slide-text">
+                        <strong>Εκπαίδευση στην πίεση:</strong> Οι μαθητές μαθαίνουν να σκέφτονται και να λειτουργούν υπό την πίεση του χρόνου και του ακροατηρίου.
+                    </div>
+                    <div class="slide-text">
+                        <strong>Δομή και Στάση:</strong> Μαθαίνουν να δομούν τον λόγο τους (αρχή, μέση, τέλος) και να διαχειρίζονται τη γλώσσα του σώματος.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7 -->
+    <div class="slide-card">
+        <div class="slide-header" onclick="toggleSlide(this)">
+            <span>Όφελος 3ο - Ενσυναίσθηση και Πολυπρισματικότητα</span>
+            <i class="fas fa-chevron-down icon"></i>
+        </div>
+        <div class="slide-content-wrapper">
+            <div class="slide-content">
+                <div class="slide-inner-padding">
+                    <div class="slide-text">
+                        <strong>Σπάζοντας τα στεγανά:</strong> Η υπεράσπιση μιας θέσης με την οποία ο μαθητής μπορεί να διαφωνεί, λειτουργεί ως άσκηση ενσυναίσθησης.
+                    </div>
+                    <div class="slide-text">
+                        <strong>Κατανόηση του «Άλλου»:</strong> Μαθαίνουν να βλέπουν τον κόσμο μέσα από τα μάτια του άλλου και να αντιλαμβάνονται ότι η αλήθεια σπάνια είναι μονοσήμαντη.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8 -->
+    <div class="slide-card">
+        <div class="slide-header" onclick="toggleSlide(this)">
+            <span>Όφελος 4ο - Δημοκρατική Παιδεία και Κουλτούρα Διαλόγου</span>
+            <i class="fas fa-chevron-down icon"></i>
+        </div>
+        <div class="slide-content-wrapper">
+            <div class="slide-content">
+                <div class="slide-inner-padding">
+                    <div class="slide-text">
+                        <strong>Πολιτισμός Διαλόγου:</strong> Απέναντι στη βαρβαρότητα της φωνασκίας και τους παράλληλους μονόλογους, διδάσκεται ο σεβασμός στον συνομιλητή.
+                    </div>
+                    <div class="slide-text">
+                        <strong>Επιχειρηματολογία:</strong> Οι μαθητές μαθαίνουν να επιτίθενται στα επιχειρήματα και όχι στα πρόσωπα, διακρίνοντας την τεκμηριωμένη άποψη από την αυθαίρετη γνώμη.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 9 -->
+    <div class="slide-card">
+        <div class="slide-header" onclick="toggleSlide(this)">
+            <span>Συμπέρασμα - Η Ευθύνη μας</span>
+            <i class="fas fa-chevron-down icon"></i>
+        </div>
+        <div class="slide-content-wrapper">
+            <div class="slide-content">
+                <div class="slide-inner-padding">
+                    <div class="slide-text">
+                        <strong>Εμπλουτισμός, όχι κατάργηση:</strong> Οι πρακτικές αυτές δεν καταργούν την παραδοσιακή διδασκαλία, αλλά μετατρέπουν την τάξη σε εργαστήριο ιδεών.
+                    </div>
+                    <div class="slide-text">
+                        <strong>Το όραμα:</strong> Στόχος είναι να δημιουργήσουμε ενεργούς πολίτες με παρρησία, που δεν θα ξέρουν απλώς τι έγραψαν οι άλλοι, αλλά θα έχουν τη φωνή να γράψουν τη δική τους ιστορία.
+                    </div>
+                    <div class="slide-text">
+                        <strong>Ο οδικός χάρτης:</strong> Πέρασμα από τη σιωπή της παθητικής μάθησης στη δύναμη του ενεργού λόγου.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        ✨✍️ Δημιουργία: Παναγιώτης Δόμβρος, Εκπαιδευτικός Αγγλικών-Θεατρολόγος, Με την Επιφύλαξη Παντός Δικαιώματος ✍️✨
+    </footer>
+</div>
+
+<script>
+    function toggleSlide(element) {
+        const card = element.parentElement;
+        card.classList.toggle('active');
+    }
+</script>
+
+</body>
+</html>
